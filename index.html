@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bingo for Joy – Bingo Natal</title>
+<meta name="claude:search" content="Aplikasi bingo Natal untuk dimainkan di HP. Atur kategori isi bingo, pilih ukuran kartu 3x3, 4x4 atau 5x5, tandai kotak, dan ada pengundi item untuk MC. Tampilan krem, merah, dan hijau bertema poster Christmas Service.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6ecd8;--ink:#2b1a14;--card:#fffaf0;--red:#b3202e;--green:#1f4d36;--gold:#d9a441;--line:#e6d5b3;--mute:#7a6455;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1410;--ink:#f6ecd8;--card:#2a1f18;--red:#e0505c;--green:#5fb386;--line:#46362a;--mute:#b9a48f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1410;--ink:#f6ecd8;--card:#2a1f18;--red:#e0505c;--green:#5fb386;--line:#46362a;--mute:#b9a48f;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;min-height:100vh;padding-bottom:84px}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+header{text-align:center;padding:26px 0 14px;position:relative}
+header::before{content:"";position:absolute;left:0;right:0;top:8px;height:10px;background:radial-gradient(circle,var(--gold) 3px,transparent 4px) 0 0/26px 10px repeat-x}
+.pre{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:14px}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:46px;line-height:1;margin:6px 0 4px;color:var(--ink)}
+h1 em{color:var(--red);font-style:italic}
+.sub{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;color:var(--red);font-size:17px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;margin:0 0 10px}
+label.l{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+input[type=text],textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px}
+textarea{min-height:92px;resize:vertical}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:12px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Montserrat,sans-serif}
+.seg button.on{background:var(--red);border-color:var(--red);color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn{border:0;border-radius:14px;padding:13px 16px;font:700 15px Montserrat,sans-serif;background:var(--red);color:#fff;cursor:pointer}
+.btn.g{background:var(--green);color:#fff}
+.btn.o{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn.full{width:100%}
+.cat{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--bg)}
+.cat.off{opacity:.55}
+.cat .top{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.cat input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);flex:none}
+.cnt{font-size:12px;color:var(--mute);margin-top:6px}
+.warn{color:var(--red);font-weight:700}
+.ok{color:var(--green);font-weight:700}
+.grid{display:grid;gap:6px;margin:6px 0}
+.cell{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;padding:3px;font:600 clamp(9px,2.8vw,13px)/1.2 Montserrat,sans-serif;word-break:break-word;hyphens:auto;position:relative;overflow:hidden}
+.g3 .cell{font-size:clamp(12px,3.8vw,17px)}.g4 .cell{font-size:clamp(10px,3.2vw,14px)}
+.cell.m{background:var(--red);border-color:var(--red);color:#fff}
+.cell.m::after{content:"★";position:absolute;top:2px;right:5px;font-size:11px;color:var(--gold)}
+.cell.f{background:var(--green);border-color:var(--green);color:#fff;font-family:'Playfair Display',Georgia,serif;font-style:italic}
+.cell.w{box-shadow:0 0 0 3px var(--gold),0 0 14px var(--gold);background:var(--green);border-color:var(--green)}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin:6px 2px}
+.big{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:34px;color:var(--red);text-align:center;min-height:90px;display:flex;align-items:center;justify-content:center;line-height:1.1;padding:8px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));gap:6px;z-index:5}
+nav button{flex:1;border:0;background:transparent;color:var(--mute);font:700 12px Montserrat,sans-serif;padding:8px 0;border-radius:12px}
+nav button.on{background:var(--bg);color:var(--red)}
+nav span{display:block;font-size:20px}
+.modal{position:fixed;inset:0;background:rgba(20,10,5,.7);display:none;align-items:center;justify-content:center;z-index:10;padding:20px}
+.modal.s{display:flex}
+.modal .box{background:var(--card);border-radius:24px;padding:28px 22px;text-align:center;max-width:340px;width:100%;border:3px solid var(--gold);animation:pop .4s}
+.modal h3{font-family:'Playfair Display',Georgia,serif;font-size:54px;margin:0;color:var(--red);line-height:1}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.hide{display:none}
+.note{font-size:12px;color:var(--mute);margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="pre">Christmas Service · Sing for Joy</div>
+<h1 id="ttl">Bingo for <em>Joy</em></h1>
+<div class="sub">Come, let’s sing for joy ★</div>
+</header>
+
+<section id="v-atur">
+<div class="panel">
+<h2>Pengaturan Permainan</h2>
+<label class="l" for="title">Judul bingo</label>
+<input type="text" id="title" maxlength="40">
+<label class="l">Ukuran kartu</label>
+<div class="seg" id="sizes"></div>
+<div class="row" style="margin-top:14px"><span style="font-weight:600;font-size:14px">Kotak tengah “FREE” (khusus 3×3 dan 5×5)</span><input type="checkbox" id="free" style="width:24px;height:24px;accent-color:var(--green)"></div>
+</div>
+<div class="panel">
+<h2>Kategori Isi Bingo</h2>
+<p class="note" style="margin:0 0 12px">Centang kategori yang dipakai. Tulis satu item per baris.</p>
+<div id="cats"></div>
+<button class="btn o full" id="addcat">+ Tambah Kategori</button>
+<div class="cnt" id="sum" style="margin-top:12px;font-size:13px"></div>
+<button class="btn full" id="start" style="margin-top:12px">Mulai Main 🎄</button>
+</div>
+<div class="panel">
+<h2>Bagikan Pengaturan</h2>
+<p class="note" style="margin:0 0 10px">Peserta bermain di HP masing-masing. Salin kode ini, kirim ke grup WhatsApp, lalu peserta menempelnya di kolom bawah.</p>
+<button class="btn g full" id="exp">Salin Kode Pengaturan</button>
+<label class="l" for="code">Tempel kode dari panitia</label>
+<textarea id="code" style="min-height:60px" placeholder="Tempel kode di sini"></textarea>
+<button class="btn o full" id="imp" style="margin-top:10px">Pakai Kode Ini</button>
+<div class="cnt" id="msg"></div>
+</div>
+</section>
+
+<section id="v-main" class="hide">
+<div id="empty" class="panel hide"></div>
+<div id="play">
+<div class="bar"><span id="info"></span><span id="lines"></span></div>
+<div class="grid" id="grid"></div>
+<div style="display:flex;gap:10px;margin-top:12px">
+<button class="btn o full" id="clear">Hapus Tanda</button>
+<button class="btn full" id="shuf">Acak Kartu Baru</button>
+</div>
+</div>
+</section>
+
+<section id="v-undi" class="hide">
+<div class="panel">
+<h2>Pengundi (untuk MC)</h2>
+<p class="note" style="margin:0 0 6px">Tekan tombol untuk memanggil item acak. Peserta menandai kartunya.</p>
+<div class="big" id="called">—</div>
+<button class="btn full" id="draw">Undi Item 🎁</button>
+<div class="cnt" id="dcount"></div>
+<div id="hist" class="note"></div>
+<button class="btn o full sm" id="dreset" style="margin-top:12px">Ulangi dari Awal</button>
+</div>
+</section>
+</div>
+
+<nav>
+<button data-v="atur" class="on"><span>⚙️</span>Atur</button>
+<button data-v="main"><span>🎄</span>Main</button>
+<button data-v="undi"><span>🎁</span>Undi</button>
+</nav>
+
+<div class="modal" id="modal"><div class="box"><div style="font-size:40px">🌟</div><h3>BINGO!</h3><p style="margin:10px 0 18px">Selamat! Teriak “Sing for Joy!” ya 🎉</p><button class="btn full" id="mok">Lanjut Main</button></div></div>
+
+<script>
+var KEY='bingo-natal-v1';
+var uid=function(){return 'c'+Math.random().toString(36).slice(2,8)};
+var S={title:'Bingo for Joy',size:5,free:true,cats:[
+{id:uid(),name:'Dekorasi Natal',on:true,items:['Pohon Natal','Bintang','Lonceng','Hadiah','Kaus Kaki','Lilin','Rangkaian Daun','Lampu Hias','Salju','Pita Merah','Bola Natal','Malaikat']},
+{id:uid(),name:'Lagu Natal',on:true,items:['Malam Kudus','Hai Dunia Gembira','Joy to the World','Silent Night','Hark the Herald','O Come All Ye Faithful','Jingle Bells','Gloria','Hai Mari Bersukacita']},
+{id:uid(),name:'Kisah Natal',on:true,items:['Maria','Yusuf','Bayi Yesus','Gembala','Orang Majus','Palungan','Betlehem','Kabar Malaikat','Bintang Timur','Domba']}
+]};
+try{var sv=localStorage.getItem(KEY);if(sv){var p=JSON.parse(sv);if(p&&p.cats)S=p}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(s){return document.querySelector(s)};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pool(){var seen={},out=[];S.cats.forEach(function(c){if(c.on)c.items.forEach(function(i){var k=i.toLowerCase();if(!seen[k]){seen[k]=1;out.push(i)}})});return out}
+function need(){var n=S.size*S.size;return n-((S.free&&S.size%2===1)?1:0)}
+function view(v){['atur','main','undi'].forEach(function(x){$('#v-'+x).classList.toggle('hide',x!==v)});
+document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+if(v==='main'&&(!card||card.length!==S.size*S.size))newCard();else if(v==='main')drawCard();
+if(v==='undi')resetDraw(true);window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){view(b.dataset.v)}});
+
+function renderSet(){
+$('#title').value=S.title;$('#free').checked=S.free;
+$('#sizes').innerHTML=[3,4,5].map(function(n){return '<button data-n="'+n+'" class="'+(S.size===n?'on':'')+'">'+n+'×'+n+'</button>'}).join('');
+$('#cats').innerHTML=S.cats.map(function(c){return '<div class="cat'+(c.on?'':' off')+'" data-id="'+c.id+'"><div class="top"><input type="checkbox" class="con" '+(c.on?'checked':'')+'><input type="text" class="cn" value="'+esc(c.name)+'" placeholder="Nama kategori"><button class="btn o sm cd">Hapus</button></div><textarea class="ci" placeholder="Satu item per baris">'+esc(c.items.join('\n'))+'</textarea><div class="cnt">'+c.items.length+' item</div></div>'}).join('');
+summ()}
+function summ(){var p=pool().length,n=need();$('#sum').innerHTML=p>=n?'<span class="ok">✓ '+p+' item tersedia, kartu butuh '+n+'</span>':'<span class="warn">Item kurang: ada '+p+', kartu butuh '+n+'. Tambah item atau kecilkan ukuran kartu.</span>'}
+$('#sizes').onclick=function(e){var n=e.target.dataset.n;if(!n)return;S.size=+n;save();renderSet()};
+$('#title').oninput=function(){S.title=this.value;save();setTitle()};
+$('#free').onchange=function(){S.free=this.checked;save();summ()};
+$('#addcat').onclick=function(){S.cats.push({id:uid(),name:'Kategori Baru',on:true,items:[]});save();renderSet();var t=document.querySelectorAll('.cn');t[t.length-1].focus()};
+function cat(e){var el=e.target.closest('.cat');return el?S.cats.filter(function(c){return c.id===el.dataset.id})[0]:null}
+$('#cats').addEventListener('input',function(e){var c=cat(e);if(!c)return;
+if(e.target.classList.contains('cn'))c.name=e.target.value;
+if(e.target.classList.contains('ci')){c.items=e.target.value.split(/\n|,/).map(function(s){return s.trim()}).filter(Boolean);e.target.nextSibling.textContent=c.items.length+' item'}
+save();summ()});
+$('#cats').addEventListener('change',function(e){var c=cat(e);if(c&&e.target.classList.contains('con')){c.on=e.target.checked;e.target.closest('.cat').classList.toggle('off',!c.on);save();summ()}});
+$('#cats').addEventListener('click',function(e){if(e.target.classList.contains('cd')){var c=cat(e);S.cats=S.cats.filter(function(x){return x!==c});save();renderSet()}});
+function setTitle(){var t=S.title||'Bingo';var w=t.trim().split(' ');var last=w.pop();$('#ttl').innerHTML=(w.length?esc(w.join(' '))+' ':'')+'<em>'+esc(last)+'</em>';document.title=t}
+$('#exp').onclick=function(){var c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+var done=function(){$('#msg').innerHTML='<span class="ok">Kode tersalin. Kirim ke peserta.</span>'};
+try{navigator.clipboard.writeText(c).then(done,function(){fb(c)})}catch(e){fb(c)}};
+function fb(c){$('#code').value=c;$('#code').select();$('#msg').textContent='Salin kode di kolom di atas secara manual.'}
+$('#imp').onclick=function(){try{var o=JSON.parse(decodeURIComponent(escape(atob($('#code').value.trim()))));
+if(!o||!o.cats||!o.size)throw 0;S=o;save();renderSet();setTitle();card=null;$('#msg').innerHTML='<span class="ok">Pengaturan berhasil dipakai. Tekan Mulai Main.</span>'}catch(e){$('#msg').innerHTML='<span class="warn">Kode tidak valid.</span>'}};
+$('#start').onclick=function(){if(pool().length<need()){$('#sum').scrollIntoView({block:'center'});return}card=null;view('main')};
+
+var card=null,prevLines=0;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function newCard(){var n=S.size,tot=n*n,fr=S.free&&n%2===1,p=pool();
+if(p.length<need()){card=null;$('#play').classList.add('hide');$('#empty').classList.remove('hide');$('#empty').innerHTML='<h2>Item belum cukup</h2><p>Kartu '+n+'×'+n+' butuh '+need()+' item, baru ada '+p.length+'. Buka tab Atur untuk menambah item.</p>';return}
+$('#play').classList.remove('hide');$('#empty').classList.add('hide');
+var s=shuffle(p).slice(0,need()),mid=(tot-1)/2;card=[];var k=0;
+for(var i=0;i<tot;i++){if(fr&&i===mid)card.push({t:'FREE',m:true,f:true});else card.push({t:s[k++],m:false})}
+prevLines=0;drawCard()}
+function lineSets(){var n=S.size,L=[],i,j,d1=[],d2=[];for(i=0;i<n;i++){var r=[],c=[];for(j=0;j<n;j++){r.push(i*n+j);c.push(j*n+i)}L.push(r,c);d1.push(i*n+i);d2.push(i*n+(n-1-i))}L.push(d1,d2);return L}
+function drawCard(){if(!card)return;var n=S.size;var g=$('#grid');g.className='grid g'+n;g.style.gridTemplateColumns='repeat(' +n+',1fr)';
+var win={},cnt=0;lineSets().forEach(function(l){if(l.every(function(i){return card[i].m})){cnt++;l.forEach(function(i){win[i]=1})}});
+g.innerHTML=card.map(function(c,i){return '<button class="cell'+(c.f?' f':c.m?' m':'')+(win[i]?' w':'')+'" data-i="'+i+'">'+esc(c.t)+'</button>'}).join('');
+$('#info').textContent=S.title+' · '+n+'×'+n;$('#lines').textContent=cnt?'🌟 '+cnt+' bingo':'';
+if(cnt>prevLines)$('#modal').classList.add('s');prevLines=cnt}
+$('#grid').onclick=function(e){var b=e.target.closest('.cell');if(!b)return;var c=card[+b.dataset.i];if(c.f)return;c.m=!c.m;if(navigator.vibrate)try{navigator.vibrate(15)}catch(x){}drawCard()};
+$('#shuf').onclick=newCard;
+$('#clear').onclick=function(){card.forEach(function(c){c.m=!!c.f});prevLines=0;drawCard()};
+$('#mok').onclick=function(){$('#modal').classList.remove('s')};
+
+var bag=[],drawn=[];
+function resetDraw(soft){if(soft&&drawn.length)return dui();bag=shuffle(pool());drawn=[];$('#called').textContent='—';dui()}
+function dui(){$('#dcount').textContent=drawn.length+' dipanggil · sisa '+bag.length;$('#hist').textContent=drawn.length?'Sudah dipanggil: '+drawn.slice().reverse().join(' · '):''}
+$('#draw').onclick=function(){if(!drawn.length&&!bag.length)bag=shuffle(pool());if(!bag.length){$('#called').textContent='Semua item sudah dipanggil 🎉';return}var x=bag.pop();drawn.push(x);$('#called').textContent=x;dui()};
+$('#dreset').onclick=function(){resetDraw(false)};
+
+renderSet();setTitle();
+</script>
+</body>
+</html>
